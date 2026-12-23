@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Model weights (point BREWING_MODEL_ROOT at them instead)
+models/
+
+# Run outputs: caches, logs and GPU queues are produced locally
+experiments/*/results/
+experiments/*/logs/
+experiments/*/queue/
+experiments/*/report/
