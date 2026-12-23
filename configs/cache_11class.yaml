@@ -1,0 +1,13 @@
+mode: cache_only
+benchmark: CUE-Bench
+subsets: [value_tracking, computing, conditional, function_call, loop, loop_unrolled]
+model_id: Qwen/Qwen2.5-Coder-7B
+data_dir: brewing/benchmarks/cue_bench/data
+output_root: brewing_output_11class
+seed: 42
+batch_size: 8
+dtype: bfloat16
+splits: [train, train_residual, eval]
+method_configs:
+  linear_probing:
+    residual_samples_per_config: 12

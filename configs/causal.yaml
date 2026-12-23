@@ -1,0 +1,20 @@
+mode: causal_validation
+benchmark: CUE-Bench
+subsets: [value_tracking, computing, conditional, function_call, loop, loop_unrolled]
+model_id: Qwen/Qwen2.5-Coder-7B
+data_dir: brewing/benchmarks/cue_bench/data
+output_root: brewing_output
+seed: 42
+batch_size: 8
+causal_validation:
+  experiments: [activation_patching_fjc, fjc_injection, fpcl_reinjection]
+  activation_patching_fjc:
+    intervention:
+      target_prompt: '# The value of x is "'
+      layer_offsets: [-8, -4, -2, 0, 2, 4]
+  fjc_injection:      # Overprocessed: FJC state at FJC + k
+    layers: [2, 4, 6]
+    alpha: 0.3
+  fpcl_reinjection:   # Unresolved: FPCL state at layer L - k
+    layers: [4, 3, 2]
+    alpha: 0.3

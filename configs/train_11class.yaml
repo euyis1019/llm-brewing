@@ -1,0 +1,19 @@
+mode: train_probing
+benchmark: CUE-Bench
+subsets: [value_tracking, computing, conditional, function_call, loop, loop_unrolled]
+model_id: Qwen/Qwen2.5-Coder-7B
+data_dir: brewing/benchmarks/cue_bench/data
+output_root: brewing_output_11class
+seed: 42
+batch_size: 8
+dtype: bfloat16
+method_configs:
+  linear_probing:
+    backend: sklearn_lbfgs
+    include_residual: true
+    residual_samples_per_config: 12
+    probe_params:
+      solver: lbfgs
+      C: 1.0
+      max_iter: 1000
+      standardize: false

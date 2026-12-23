@@ -1,0 +1,17 @@
+mode: eval
+benchmark: CUE-Bench
+subsets: [value_tracking, computing, conditional, function_call, loop, loop_unrolled]
+model_id: Qwen/Qwen2.5-Coder-7B
+data_dir: brewing/benchmarks/cue_bench/data
+output_root: brewing_output_11class
+seed: 42
+batch_size: 8
+dtype: bfloat16
+methods: [linear_probing, csd]
+method_configs:
+  linear_probing:
+    include_residual: true
+  csd:
+    include_residual: true
+    residual_agg: logmeanexp
+    use_sample_target_prompt: true
